@@ -83,8 +83,13 @@ def auth(user_auth_done, curr_user):
                 printer.append(firstname)
                 surname = str(input('Введите фамилию пользователя > ')).capitalize()
                 printer.append(surname)
-                dob = str(input('Введите дату рождения в формате ДД-ММ-ГГГ > '))
-                dob = datetime.strptime(dob,"%d-%m-%Y")#(dob, "%Y-%m-%d)
+                while True:
+                    dob = str(input('Введите дату рождения в формате ДД-ММ-ГГГГ > '))
+                    try:
+                        dob = datetime.strptime(dob,"%d-%m-%Y")#(dob, "%Y-%m-%d)
+                        break
+                    except:
+                        print(f"Данные введены неверно. Убедитесь, что формат соответствует ДД-ММ-ГГГГ")
                 printer.append(str(dob.date()))
                 step = 999
                 while True:
@@ -180,7 +185,8 @@ def auth(user_auth_done, curr_user):
                 print(f"Ошибка! {step} - не является командой")
                 step = 999
                             
-
+if __name__ == '__main__':
+    auth(False,[])
                                
                     
                             
