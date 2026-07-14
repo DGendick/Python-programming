@@ -23,8 +23,10 @@ def delete_comment(data, comment_pool):
                     if com_id == comment_pool[i][0]:
                         com_to_del = comment_pool[i]
                         break
-                    
-                data[com_to_del[1]]["comment"].remove(com_to_del[2:])
+                try:    
+                    data[com_to_del[1]]["comment"].remove(com_to_del[2:])
+                except:
+                    print(f"Введен не существующий номер отзыва")
                 return data
 
 def rating_sort_descending(farms_pool):
@@ -126,7 +128,7 @@ def rating(fmid, curr_user,step):
             elif rating > 10:
                 rating = 10
             
-            com_text = ([curr_user[1], comment, rating])
+            com_text = ([curr_user, comment, rating])
             json_data[str(fmid)]["comment"].append(com_text)
             mean_rating = 0
             if json_data[str(fmid)]["comment"]:
@@ -146,7 +148,7 @@ def rating(fmid, curr_user,step):
             index = 1
             for id in json_data.values():
                 for comment in id["comment"]:
-                    if comment[0] == curr_user[1]:
+                    if comment[0] == curr_user:
                         printer_temp = comment.copy()
                         printer_temp.insert(0,id["FMID"])
                         printer_temp.insert(0,index)

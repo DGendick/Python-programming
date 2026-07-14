@@ -1,6 +1,6 @@
 
 import csv_util
-import authentication
+import authenticationOOP
 import math
 import rating_and_feedback
 import zip_util
@@ -399,7 +399,7 @@ def main():
             search_farm()
         elif cmd == "3":
             global user_auth_done, curr_user
-            user_auth_done, curr_user = authentication.auth(user_auth_done, curr_user)
+            user_auth_done, curr_user = authenticationOOP.auth_oop(user_auth_done, curr_user)
         elif cmd == "0":
             break
         else:
