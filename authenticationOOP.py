@@ -131,11 +131,14 @@ def auth_oop(user_auth_done, curr_user):
             file.write(f"{','.join(map(str, printer))}\n")
     while True:
         match step:
-            case 0: 
-                if user == None:
+            case 0:
+                try:
+                    if user == None:
+                        return False, []
+                    else:
+                        return user != None, user.username
+                except:
                     return False, []
-                else:
-                    return user != None, user.username
             case 999: #Меню
                 print(vis_divider)
                 print("1. Регистрация")
